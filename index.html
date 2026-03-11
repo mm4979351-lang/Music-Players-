@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Music Player - Spotify Clone</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+    </head>
+    <body>
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="logo">
+                    <i class="fab fa-spotify"></i>
+                    <span>Music</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="search">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="library">
+                        <i class="fas fa-book"></i>
+                        <span>Your Library</span>
+                    </a>
+                </nav>
+                <div class="playlists">
+                    <h3>Playlists</h3>
+                    <a href="#" class="playlist-item" id="createPlaylistBtn">
+                        <i class="fas fa-plus-square"></i>
+                        <span>Create Playlist</span>
+                    </a>
+                    <a href="#" class="playlist-item" id="likedSongsBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>Liked Songs</span>
+                    </a>
+                </div>
+                <div class="scrollable-playlist">
+                    <div class="playlist-songs" id="sidebarPlaylist">
+                        <!-- Playlist items will be added here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Header -->
+                <header class="header">
+                    <div class="header-nav">
+                        <button class="nav-btn" id="prevPageBtn"><i
+                                class="fas fa-chevron-left"></i></button>
+                        <button class="nav-btn" id="nextPageBtn"><i
+                                class="fas fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput"
+                                placeholder="Search songs, artists, albums...">
+                            <button class="search-clear" id="searchClear"><i
+                                    class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="install-btn"><i
+                                class="fas fa-arrow-down"></i> Install
+                            App</button>
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content Area -->
+                <div class="content-area" id="contentArea">
+                    <!-- Now Playing Section -->
+                    <section class="now-playing">
+                        <div class="album-art-container">
+                            <div class="album-art" id="albumArt">
+                                <img
+                                    src="https://picsum.photos/300/300?random=1"
+                                    alt="Album Art" id="currentArt">
+                                <div class="vinyl-effect"></div>
+                            </div>
+                            <div class="glow-effect"></div>
+                        </div>
+                        <div class="song-info">
+                            <span class="song-type">NOW PLAYING</span>
+                            <h1 class="song-title"
+                                id="songTitle">Loading...</h1>
+                            <p class="song-artist" id="songArtist">Select a
+                                song</p>
+                            <div class="song-meta">
+                                <span class="album-name" id="albumName">Unknown
+                                    Album</span>
+                                <span class="dot">•</span>
+                                <span class="year" id="songYear">2024</span>
+                                <span class="dot">•</span>
+                                <span class="duration"
+                                    id="songDuration">0:00</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Controls Section -->
+                    <section class="player-controls">
+                        <div class="control-buttons">
+                            <button class="control-btn small" id="shuffleBtn"
+                                title="Shuffle">
+                                <i class="fas fa-shuffle"></i>
+                            </button>
+                            <button class="control-btn" id="prevBtn"
+                                title="Previous">
+                                <i class="fas fa-backward-step"></i>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn"
+                                title="Play">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="control-btn" id="nextBtn"
+                                title="Next">
+                                <i class="fas fa-forward-step"></i>
+                            </button>
+                            <button class="control-btn small" id="repeatBtn"
+                                title="Repeat">
+                                <i class="fas fa-repeat"></i>
+                            </button>
+                        </div>
+                        <div class="progress-container">
+                            <span class="time-current"
+                                id="currentTime">0:00</span>
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress" id="progress"></div>
+                                <div class="progress-handle"
+                                    id="progressHandle"></div>
+                            </div>
+                            <span class="time-total" id="totalTime">0:00</span>
+                        </div>
+                    </section>
+
+                    <!-- Queue Section -->
+                    <section class="queue-section">
+                        <h2>Queue</h2>
+                        <div class="queue-list" id="queueList">
+                            <!-- Queue items will be added here -->
+                        </div>
+                    </section>
+
+                    <!-- Playlist Section -->
+                    <section class="playlist-section">
+                        <div class="section-header">
+                            <h2>All Songs</h2>
+                            <a href="#" class="see-all" id="seeAllBtn">See
+                                all</a>
+                        </div>
+                        <div class="playlist-grid" id="playlistGrid">
+                            <!-- Playlist items will be added here -->
+                        </div>
+                    </section>
+
+                    <!-- Search Results Section -->
+                    <section class="search-results-section hidden"
+                        id="searchResultsSection">
+                        <div class="section-header">
+                            <h2>Search Results</h2>
+                        </div>
+                        <div class="search-results-grid" id="searchResultsGrid">
+                            <!-- Search results will be added here -->
+                        </div>
+                    </section>
+
+                    <!-- Liked Songs Section -->
+                    <section class="liked-songs-section hidden"
+                        id="likedSongsSection">
+                        <div class="section-header">
+                            <h2><i class="fas fa-heart"></i> Liked Songs</h2>
+                            <span class="liked-count" id="likedCount">0
+                                songs</span>
+                        </div>
+                        <div class="playlist-grid" id="likedSongsGrid">
+                            <!-- Liked songs will be added here -->
+                        </div>
+                    </section>
+
+                    <!-- Categories Section -->
+                    <section class="categories-section">
+                        <div class="section-header">
+                            <h2>Browse Categories</h2>
+                        </div>
+                        <div class="categories-grid">
+                            <div class="category-card" data-category="pop">
+                                <div class="category-bg gradient-1"></div>
+                                <span>Pop</span>
+                            </div>
+                            <div class="category-card" data-category="rock">
+                                <div class="category-bg gradient-2"></div>
+                                <span>Rock</span>
+                            </div>
+                            <div class="category-card" data-category="jazz">
+                                <div class="category-bg gradient-3"></div>
+                                <span>Jazz</span>
+                            </div>
+                            <div class="category-card"
+                                data-category="electronic">
+                                <div class="category-bg gradient-4"></div>
+                                <span>Electronic</span>
+                            </div>
+                            <div class="category-card"
+                                data-category="classical">
+                                <div class="category-bg gradient-5"></div>
+                                <span>Classical</span>
+                            </div>
+                            <div class="category-card" data-category="hiphop">
+                                <div class="category-bg gradient-1"></div>
+                                <span>Hip Hop</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Player Bar -->
+            <footer class="player-bar">
+                <div class="player-bar-content">
+                    <!-- Current Song Info -->
+                    <div class="now-playing-info">
+                        <div class="mini-album-art" id="miniAlbumArt">
+                            <img src="https://picsum.photos/60/60?random=1"
+                                alt="Album">
+                        </div>
+                        <div class="now-playing-text">
+                            <a href="#" class="mini-song-title"
+                                id="miniSongTitle">Select a song</a>
+                            <a href="#" class="mini-song-artist"
+                                id="miniSongArtist">-</a>
+                        </div>
+                        <button class="like-btn" id="likeBtn"
+                            title="Save to your Liked Songs">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="add-queue-btn" id="addQueueBtn"
+                            title="Add to Queue">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Player Controls -->
+                    <div class="player-bar-controls">
+                        <div class="bar-control-buttons">
+                            <button class="bar-control-btn" id="barShuffleBtn"
+                                title="Shuffle">
+                                <i class="fas fa-shuffle"></i>
+                            </button>
+                            <button class="bar-control-btn" id="barPrevBtn"
+                                title="Previous">
+                                <i class="fas fa-backward-step"></i>
+                            </button>
+                            <button class="bar-control-btn play-bar-btn"
+                                id="barPlayBtn" title="Play">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="bar-control-btn" id="barNextBtn"
+                                title="Next">
+                                <i class="fas fa-forward-step"></i>
+                            </button>
+                            <button class="bar-control-btn" id="barRepeatBtn"
+                                title="Repeat">
+                                <i class="fas fa-repeat"></i>
+                            </button>
+                        </div>
+                        <div class="bar-progress-container">
+                            <span class="bar-time-current"
+                                id="barCurrentTime">0:00</span>
+                            <div class="bar-progress-bar" id="barProgressBar">
+                                <div class="bar-progress"
+                                    id="barProgress"></div>
+                            </div>
+                            <span class="bar-time-total"
+                                id="barTotalTime">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Volume Controls -->
+                    <div class="volume-controls">
+                        <button class="volume-btn" id="lyricsBtn"
+                            title="Lyrics">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="volume-btn" id="devicesBtn"
+                            title="Devices">
+                            <i class="fas fa-laptop"></i>
+                        </button>
+                        <button class="volume-btn" id="queueBtn" title="Queue">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <div class="volume-slider-container">
+                            <button class="volume-btn" id="volumeBtn"
+                                title="Volume">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <div class="volume-slider" id="volumeSlider">
+                                <div class="volume-level"
+                                    id="volumeLevel"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Create Playlist Modal -->
+        <div class="modal" id="createPlaylistModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Create Playlist</h2>
+                    <button class="modal-close" id="closeModalBtn"><i
+                            class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="playlistNameInput"
+                        placeholder="Playlist name">
+                    <button class="create-btn"
+                        id="createPlaylistConfirmBtn">Create</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlists Section -->
+        <section class="playlists-section hidden" id="playlistsSection">
+            <div class="section-header">
+                <h2>My Playlists</h2>
+            </div>
+            <div class="playlist-grid" id="playlistsGrid"></div>
+        </section>
+
+        <!-- Audio Element -->
+        <audio id="audioPlayer"></audio>
+
+        <script src="script.js"></script>
+    </body>
+</html>
